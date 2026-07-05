@@ -1,109 +1,66 @@
-import { useState } from 'react'
-import './App.css'
+import { Package, Boxes, AlertTriangle } from "lucide-react";
+import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
+import StatCard from "./components/StatCard";
+import PageTitle from "./components/PageTitle";
+import Toolbar from "./components/Toolbar";
+import SearchBar from "./components/SearchBar";
 import ProductCard from "./components/ProductCard";
 import styles from "./App.module.css";
 
-// 商品データ（あとで自由に増やせます）
 const products = [
-  { id: 1, name: "Tシャツ", price: 2980, stock: 12 },
-  { id: 2, name: "マグカップ", price: 1200, stock: 0 },
-  { id: 3, name: "ステッカー", price: 400, stock: 88 },
-  { id: 1, name: "Tシャツ", price: 2980, stock: 12 },
-  { id: 2, name: "マグカップ", price: 1200, stock: 0 },
-  { id: 3, name: "ステッカー", price: 400, stock: 88 },
-    { id: 1, name: "Tシャツ", price: 2980, stock: 12 },
-  { id: 2, name: "マグカップ", price: 1200, stock: 0 },
-  { id: 3, name: "ステッカー", price: 400, stock: 88 },
-    { id: 1, name: "Tシャツ", price: 2980, stock: 12 },
-  { id: 2, name: "マグカップ", price: 1200, stock: 0 },
-  { id: 3, name: "ステッカー", price: 400, stock: 88 },
+  { id: 1, name: "Tシャツ", price: 2980, stock: 12, category: "アパレル" },
+  { id: 2, name: "マグカップ", price: 1200, stock: 0, category: "雑貨" },
+  { id: 3, name: "ステッカー", price: 400, stock: 88, category: "雑貨" },
+  { id: 4, name: "パーカー", price: 4980, stock: 3, category: "アパレル" },
+  { id: 5, name: "キャップ", price: 2200, stock: 20, category: "アパレル" },
+  { id: 6, name: "トートバッグ", price: 1800, stock: 0, category: "雑貨" },
+  { id: 7, name: "タンブラー", price: 1500, stock: 45, category: "雑貨" },
+  { id: 8, name: "キーホルダー", price: 600, stock: 2, category: "雑貨" },
+  { id: 9, name: "ノート", price: 350, stock: 150, category: "文具" },
+  { id: 10, name: "ボールペン", price: 200, stock: 4, category: "文具" },
+  { id: 11, name: "ポスター", price: 800, stock: 0, category: "アート" },
+  { id: 12, name: "バッジ", price: 300, stock: 60, category: "雑貨" },
 ];
 
 function App() {
+  const total = products.length;
+  const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
+  const outOfStock = products.filter((p) => p.stock === 0).length;
+
   return (
-    <>
-      <h1>MyShop 管理画面</h1>
-      <div className={styles.list}>
-        
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            name={product.name}
-            price={product.price}
-            stock={product.stock}
-          />
-        ))}
-      </div>
-    </>
+    <div className={styles.layout}>
+      <Sidebar />
+
+      <main className={styles.main}>
+        <Header />
+
+        <div className={styles.stats}>
+          <StatCard label="商品点数" value={total} icon={<Package size={22} />} />
+          <StatCard label="合計在庫" value={totalStock} icon={<Boxes size={22} />} />
+          <StatCard label="在庫切れ" value={outOfStock} icon={<AlertTriangle size={22} />} />
+        </div>
+
+        <PageTitle title="商品一覧" count={total} />
+
+        <Toolbar>
+          <SearchBar placeholder="商品を検索…" />
+        </Toolbar>
+
+        <div className={styles.grid}>
+          {products.map((product) => (
+            <ProductCard
+              key={product.id}
+              name={product.name}
+              price={product.price}
+              stock={product.stock}
+              category={product.category}
+            />
+          ))}
+        </div>
+      </main>
+    </div>
   );
 }
 
 export default App;
-
-
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from './assets/vite.svg'
-// import heroImg from './assets/hero.png'
-// import './App.css'
-// import ProductCard from './components/ProductCard'
-
-
-// function App() {
-//   const [count, setCount] = useState(0)
-
-//   return (
-//     <>
-//       <h1>Hellow React World!</h1>
-//       <h2>React Hello World!</h2>
-//       <ProductCard
-//         dayNumber = "1"
-//         spotName01 = "四天王寺"
-//         spotName02 = "難波八坂神社"
-//         hotelName = "クロスホテル大阪"
-//       />
-//       <ProductCard
-//         dayNumber = "2"
-//         spotName01 = "海遊館"
-//         spotName02 = "天保山大観覧車"
-//         hotelName = "ホテル近鉄ユニバーサル・シティ"
-//       />
-//       <ProductCard
-//         dayNumber = "3"
-//         spotName01 = "大阪城公園"
-//         spotName02 = "梅田スカイビル"
-//         hotelName = "ダイワロイネットホテル大阪堺筋本町"
-//       />
-//     </>
-//   );
-// }
-
-// export default App
-
-
-
-
-
-//   return (
-//     <>
-//       <h1>Hellow React World!</h1>
-//       <h2>React Hello World!</h2>
-//       <ProductCard
-//         productName = "カレー"
-//         price =  "800"
-//         stock = "100"
-//       />
-//       <ProductCard
-//         productName = "ラーメン"
-//         price =  "900"
-//         stock = "150"
-//       />
-//       <ProductCard
-//         productName = "うどん"
-//         price =  "400"
-//         stock = "200"
-//       />
-//     </>
-//   );
-// }
-

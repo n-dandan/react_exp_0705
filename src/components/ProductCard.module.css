@@ -1,115 +1,26 @@
-
-/* 配色: 
-メイン=#0D1B2A, 
-サブ=#778DA9, 
-アクセント=#D4AF37, 
-背景=#FFFFFF, 
-文字=#1B263B */
-
 .card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   padding: 16px;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
   background: #ffffff;
-  width: 140px;
-  transition: box-shadow 0.2s;  /* ← この1行を追加（変化をなめらかに）*/
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  transition: box-shadow 0.2s;
 }
-
-
-.name {
-  color: #1B263B;
-  font-size: 18px;
-  font-weight: bold;
-  margin: 0 0 8px 0;
-}
-
-.price {
-  color: #D4AF37;
-  font-size: 16px;
-  margin: 0 0 4px 0;
-}
-
-.stock {
-  color: #778DA9;
-  font-size: 14px;
-  margin: 0;
-}
-
-
-
 .card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);  /* 影を付ける */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-
-.button {
-  margin-top: 12px;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 6px;
-  background: #0D1B2A;
-  color: #ffffff;
-  cursor: pointer;
-  width: 90px;
-}
-
-.button:hover {
-  background: #D4AF37;  /* 乗せるとゴールドに */
-}
-
-
-
-/* 配色: 
-メイン=#C5A059, 
-サブ=#4A4A4A, 
-アクセント=#E6C98B, 
-背景=#121212, 
-文字=#F0F0F0 */
-
-/* ダークモードでのカラー */
-@media (prefers-color-scheme: dark) {
-.card {
-  padding: 16px;
-  border: 1px solid #C5A059;
-  border-radius: 8px;
-  background: #4A4A4A;
-  transition: box-shadow 0.2s;  /* ← この1行を追加（変化をなめらかに）*/
-}
-
 .name {
-  color: #F0F0F0;
-  font-size: 18px;
-  font-weight: bold;
-  margin: 0 0 8px 0;
-}
-
-.price {
-  color: #C5A059;
-  font-size: 16px;
-  margin: 0 0 4px 0;
-}
-
-.stock {
-  color: #F0F0F0;
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
+  font-size: 16px;
 }
-
-
-.card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);  /* 影を付ける */
-}
-
-.button {
-  margin-top: 12px;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 6px;
-  background: #C5A059;
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.button:hover {
-  background: #E6C98B;  /* 乗せると少し薄いゴールドに */
-}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
 }
